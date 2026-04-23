@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<form action="/add" method="post">
+    Name: <input name="name"/>
+    Age: <input name="age"/>
+
+    Index:
+    <select name="indexId">
+        <option th:each="i: ${indexes}"
+                th:value="${i.id}"
+                th:text="${i.name}"></option>
+    </select>
+
+    Value: <input name="value"/>
+    <button>Add</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Index</th>
+        <th>Value</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="pi : ${list}">
+        <td th:text="${pi.id}"></td>
+        <td th:text="${pi.player.name}"></td>
+        <td th:text="${pi.player.age}"></td>
+        <td th:text="${pi.indexer.name}"></td>
+        <td th:text="${pi.value}"></td>
+        <td>
+            <a th:href="@{/delete/{id}(id=${pi.id})}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
